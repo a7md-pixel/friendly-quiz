@@ -1,285 +1,42 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101322">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101322">
 <title>FRIENDLY - Challenge Your Friends</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#101322;color:#f7f8ff;font-family:Arial,sans-serif;min-height:100vh}
-button,input{font:inherit}
-button{cursor:pointer}
-nav{max-width:850px;margin:auto;padding:22px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:26px;font-weight:900}.logo span{color:#8297ff}
-.lang,.secondary{background:#252c43;color:white;border:1px solid #414967;padding:11px 16px;border-radius:12px}
-main{max-width:760px;margin:35px auto;padding:0 18px 60px}
-.hero{text-align:center;margin-bottom:30px}
-.tag{display:inline-block;background:#252c49;color:#b7c5ff;padding:9px 15px;border-radius:30px;font-size:12px;margin-bottom:18px}
-h1{font-size:clamp(35px,8vw,55px);line-height:1.12;margin-bottom:14px}
-.gradient{background:linear-gradient(100deg,#7294ff,#c18aff);color:transparent;background-clip:text}
-.muted{color:#a5abc2;line-height:1.7}
-.panel{background:#191f33;border:1px solid #303a58;border-radius:20px;padding:22px;margin-top:18px}
-label{display:block;font-size:14px;color:#c5cbea;margin:16px 0 8px}
-input[type=text],.option-input{
-width:100%;background:#11172a;color:white;border:1px solid #394361;
-padding:14px;border-radius:11px;outline:none
-}
-input:focus{border-color:#8297ff}
-.question-card{background:#202841;border:1px solid #394361;padding:17px;border-radius:15px;margin-top:17px}
-.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.qtitle{font-weight:bold;color:#b9c7ff}
-.remove{background:#482b40;color:#ffb7ca;border:0;padding:7px 10px;border-radius:8px}
-.options{display:grid;gap:9px;margin-top:10px}
-.option-row{display:flex;align-items:center;gap:9px}
-.option-row input[type=radio]{accent-color:#8b9cff;width:18px;height:18px;flex-shrink:0}
-.option-row input[type=text]{flex:1;min-width:0}
-.primary{
-width:100%;border:0;border-radius:13px;padding:16px;
-background:linear-gradient(110deg,#6487ff,#9875ff);
-color:white;font-weight:bold;margin-top:17px
-}
-.primary:disabled{opacity:.5}
-.secondary{width:100%;margin-top:12px}
-.small-note{font-size:12px;color:#98a2c0;line-height:1.6;margin-top:13px}
-.hidden{display:none!important}
-.result{text-align:center;padding:28px 10px}
-.score{font-size:65px;font-weight:900;color:#9eacff;margin:20px}
-.question-play{background:#202841;border:1px solid #394361;border-radius:15px;padding:18px;margin:15px 0}
-.answer-choice{display:flex;align-items:center;gap:12px;padding:13px;background:#11182c;border-radius:11px;margin-top:9px;cursor:pointer}
-.answer-choice input{accent-color:#8b9cff;width:18px;height:18px}
-.linkbox{background:#11172a;border:1px solid #394361;padding:13px;border-radius:12px;overflow-wrap:anywhere;margin-top:15px;color:#b9c7ff;font-size:13px}
-footer{text-align:center;color:#747e9d;padding:25px;font-size:12px}
-[dir=rtl]{text-align:right}
-[dir=rtl] .hero,[dir=rtl] .result{text-align:center}
-[dir=rtl] .qhead{flex-direction:row}
-</style>
-</head>
-<body>
-<nav>
- <div class="logo">FRIENDLY<span>.</span></div>
- <button class="lang" onclick="toggleLang()" id="langBtn">العربية</button>
-</nav>
-
-<main>
- <div class="hero">
-  <div class="tag" id="tag">✦ THE FRIENDSHIP CHALLENGE</div>
-  <h1 id="heading">Who knows <span class="gradient">you best?</span></h1>
-  <p class="muted" id="intro">Create your quiz. Share it. Challenge your friends!</p>
- </div>
-
- <section id="home" class="panel">
-  <h2 id="welcome">Ready to find your real friends?</h2>
-  <p class="muted" id="homeDesc">Create a personal quiz and see who knows you best.</p>
-  <button class="primary" onclick="showCreator()" id="createBtn">✨ Create my quiz</button>
-  <p class="small-note" id="freeNote">Free to play · No account required</p>
- </section>
-
- <section id="creator" class="panel hidden">
-  <h2 id="creatorTitle">Create your quiz</h2>
-  <p class="muted" id="creatorDesc">Add questions and choose the correct answers.</p>
-  <label id="nameLabel">Your name</label>
-  <input type="text" id="creatorName" maxlength="35" placeholder="Enter your name">
-  <div id="questions"></div>
-  <button class="secondary" onclick="addQuestion()" id="addBtn">＋ Add a question</button>
-  <button class="primary" onclick="makeQuiz()" id="publishBtn">Create my quiz link 🚀</button>
-  <p class="small-note" id="privacyNote">Don't include passwords or private information in your quiz.</p>
- </section>
-
- <section id="share" class="panel hidden">
-  <div class="result">
-   <div style="font-size:45px">🎉</div>
-   <h2 id="shareTitle">Your quiz is ready!</h2>
-   <p class="muted" id="shareDesc">Send this link to your friends.</p>
-   <div class="linkbox" id="shareLink"></div>
-   <button class="primary" onclick="copyLink()" id="copyBtn">📋 Copy quiz link</button>
-   <button class="secondary" onclick="shareWhatsApp()" id="whatsBtn">Share on WhatsApp</button>
-   <button class="secondary" onclick="openQuiz()" id="previewBtn">Preview my quiz</button>
-  </div>
- </section>
-
- <section id="playing" class="panel hidden">
-  <h2 id="playTitle">Friendship challenge</h2>
-  <p class="muted" id="playDesc">Answer all the questions!</p>
-  <label id="playerLabel">Your name</label>
-  <input type="text" id="playerName" maxlength="35" placeholder="Enter your name">
-  <div id="playQuestions"></div>
-  <button class="primary" onclick="submitAnswers()" id="submitBtn">Submit my answers</button>
- </section>
-
- <section id="result" class="panel hidden">
-  <div class="result">
-   <div style="font-size:48px" id="resultEmoji">🏆</div>
-   <h2 id="resultTitle">Your result!</h2>
-   <div class="score" id="score">0/0</div>
-   <p class="muted" id="resultMessage"></p>
-   <button class="primary" onclick="startOwn()" id="ownBtn">Create your own challenge ✨</button>
-   <button class="secondary" onclick="backHome()" id="backBtn">Back to home</button>
-  </div>
- </section>
-</main>
-
-<footer>FRIENDLY. © 2026 · <span id="footer">Made for friends everywhere 💜</span></footer>
-
+*{box-sizing:border-box}body{margin:0;background:#101322;color:#f7f8ff;font-family:Arial,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}nav{max-width:850px;margin:auto;padding:22px;display:flex;justify-content:space-between;align-items:center}.logo{font-size:26px;font-weight:900}.logo span{color:#8297ff}.lang,.secondary{background:#252c43;color:white;border:1px solid #414967;padding:11px 16px;border-radius:12px}main{max-width:760px;margin:35px auto;padding:0 18px 60px}.hero{text-align:center;margin-bottom:30px}.tag{display:inline-block;background:#252c49;color:#b7c5ff;padding:9px 15px;border-radius:30px;font-size:12px;margin-bottom:18px}h1{font-size:clamp(35px,8vw,55px);line-height:1.12;margin:0 0 14px}.gradient{background:linear-gradient(100deg,#7294ff,#c18aff);color:transparent;background-clip:text}.muted{color:#a5abc2;line-height:1.7}.panel{background:#191f33;border:1px solid #303a58;border-radius:20px;padding:22px;margin-top:18px}label{display:block;font-size:14px;color:#c5cbea;margin:16px 0 8px}input[type=text]{width:100%;background:#11172a;color:white;border:1px solid #394361;padding:14px;border-radius:11px;outline:none}.primary{width:100%;border:0;border-radius:13px;padding:16px;background:linear-gradient(110deg,#6487ff,#9875ff);color:white;font-weight:bold;margin-top:17px}.secondary{width:100%;margin-top:12px}.hidden{display:none!important}.small-note{font-size:12px;color:#98a2c0;line-height:1.6;margin-top:13px}.question-card,.question-play{background:#202841;border:1px solid #394361;padding:17px;border-radius:15px;margin-top:17px}.qhead{display:flex;justify-content:space-between;align-items:center}.remove{background:#482b40;color:#ffb7ca;border:0;padding:7px 10px;border-radius:8px}.options{display:grid;gap:9px;margin-top:10px}.option-row{display:flex;align-items:center;gap:9px}.option-row input[type=radio],.answer-choice input{accent-color:#8b9cff;width:18px;height:18px;flex-shrink:0}.option-row input[type=text]{flex:1;min-width:0}.answer-choice{display:flex;align-items:center;gap:12px;padding:13px;background:#11182c;border-radius:11px;margin-top:9px;cursor:pointer}.linkbox{background:#11172a;border:1px solid #394361;padding:13px;border-radius:12px;overflow-wrap:anywhere;margin-top:15px;color:#b9c7ff;font-size:13px}.result{text-align:center;padding:20px 8px}.score{font-size:60px;font-weight:900;color:#9eacff;margin:20px}footer{text-align:center;color:#747e9d;padding:25px;font-size:12px}[dir=rtl]{text-align:right}[dir=rtl] .hero,[dir=rtl] .result{text-align:center}
+</style></head>
+<body><nav><div class="logo">FRIENDLY<span>.</span></div><button class="lang" id="langBtn" onclick="toggleLang()">العربية</button></nav>
+<main><div class="hero"><div class="tag" id="tag">✦ THE FRIENDSHIP CHALLENGE</div><h1 id="heading">Who knows <span class="gradient">you best?</span></h1><p class="muted" id="intro">Create your quiz. Share it. Challenge your friends!</p></div>
+<section id="home" class="panel"><h2 id="welcome">Ready to find your real friends?</h2><p class="muted" id="homeDesc">Create a personal quiz and see who knows you best.</p><button class="primary" onclick="showCreator()" id="createBtn">✨ Create my quiz</button><p class="small-note" id="freeNote">Free to play · No account required</p></section>
+<section id="creator" class="panel hidden"><h2 id="creatorTitle">Create your quiz</h2><p class="muted" id="creatorDesc">Add questions and choose the correct answers.</p><label id="nameLabel">Your name</label><input type="text" id="creatorName" maxlength="40" placeholder="Enter your name"><div id="questions"></div><button class="secondary" onclick="addQuestion()" id="addBtn">＋ Add a question</button><button class="primary" onclick="makeQuiz()" id="publishBtn">Create my quiz link 🚀</button><p class="small-note" id="privacyNote">Don't include passwords or private information in your quiz.</p></section>
+<section id="share" class="panel hidden"><div class="result"><div style="font-size:45px">🎉</div><h2 id="shareTitle">Your quiz is ready!</h2><p class="muted" id="shareDesc">Send this link to your friends.</p><div class="linkbox" id="shareLink"></div><button class="primary" onclick="copyLink()" id="copyBtn">📋 Copy quiz link</button><button class="secondary" onclick="shareWhatsApp()" id="whatsBtn">Share on WhatsApp</button><button class="secondary" onclick="viewResults()" id="resultsBtn">View my results</button><button class="secondary" onclick="openQuiz()" id="previewBtn">Preview my quiz</button></div></section>
+<section id="playing" class="panel hidden"><h2 id="playTitle">Friendship challenge</h2><p class="muted" id="playDesc">Answer all the questions!</p><label id="playerLabel">Your name</label><input type="text" id="playerName" maxlength="40" placeholder="Enter your name"><div id="playQuestions"></div><button class="primary" onclick="submitAnswers()" id="submitBtn">Submit my answers</button></section>
+<section id="result" class="panel hidden"><div class="result"><div style="font-size:48px" id="resultEmoji">🏆</div><h2 id="resultTitle">Your result!</h2><div class="score" id="score">0/0</div><p class="muted" id="resultMessage"></p><button class="primary" onclick="startOwn()" id="ownBtn">Create your own challenge ✨</button><button class="secondary" onclick="backHome()" id="backBtn">Back to home</button></div></section>
+<section id="ownerResults" class="panel hidden"><h2 id="ownerTitle">Your quiz results</h2><p class="muted" id="ownerDesc">Only you can view these results with your private owner link.</p><div id="resultsList"></div><button class="secondary" onclick="backHome()" id="ownerBack">Back to home</button></section>
+</main><footer>FRIENDLY. © 2026 · <span id="footer">Made for friends everywhere 💜</span></footer>
 <script>
-let arabic=false;
-let questions=[];
-let currentQuiz=null;
-let latestLink='';
-
-const $=id=>document.getElementById(id);
-const text=(en,ar)=>arabic?ar:en;
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-function show(id){
- ['home','creator','share','playing','result'].forEach(x=>$(x).classList.add('hidden'));
- $(id).classList.remove('hidden');
- window.scrollTo({top:0,behavior:'smooth'});
-}
-function toggleLang(){
- arabic=!arabic;
- document.documentElement.lang=arabic?'ar':'en';
- document.documentElement.dir=arabic?'rtl':'ltr';
- $('langBtn').textContent=text('العربية','English');
- $('tag').textContent=text('✦ THE FRIENDSHIP CHALLENGE','✦ تحدي الصداقة');
- $('heading').innerHTML=arabic?'منو يعرفك <span class="gradient">أكثر؟</span>':'Who knows <span class="gradient">you best?</span>';
- $('intro').textContent=text('Create your quiz. Share it. Challenge your friends!','أنشئ اختبارك وشاركه وتحدى أصدقاءك!');
- $('welcome').textContent=text('Ready to find your real friends?','مستعد تعرف منو صديقك الحقيقي؟');
- $('homeDesc').textContent=text('Create a personal quiz and see who knows you best.','أنشئ اختبارك الشخصي واكتشف منو يعرفك أكثر.');
- $('createBtn').textContent=text('✨ Create my quiz','✨ أنشئ اختباري');
- $('freeNote').textContent=text('Free to play · No account required','اللعب مجاني · لا يحتاج حساب');
- $('creatorTitle').textContent=text('Create your quiz','أنشئ اختبارك');
- $('creatorDesc').textContent=text('Add questions and choose the correct answers.','أضف الأسئلة وحدد الإجابات الصحيحة.');
- $('nameLabel').textContent=text('Your name','اسمك');
- $('creatorName').placeholder=text('Enter your name','اكتب اسمك');
- $('addBtn').textContent=text('＋ Add a question','＋ أضف سؤالاً');
- $('publishBtn').textContent=text('Create my quiz link 🚀','أنشئ رابط اختباري 🚀');
- $('privacyNote').textContent=text("Don't include passwords or private information in your quiz.",'لا تضع كلمات مرور أو معلومات خاصة في الاختبار.');
- $('shareTitle').textContent=text('Your quiz is ready!','اختبارك جاهز!');
- $('shareDesc').textContent=text('Send this link to your friends.','أرسل هذا الرابط إلى أصدقائك.');
- $('copyBtn').textContent=text('📋 Copy quiz link','📋 انسخ رابط الاختبار');
- $('whatsBtn').textContent=text('Share on WhatsApp','شارك عبر واتساب');
- $('previewBtn').textContent=text('Preview my quiz','عاين الاختبار');
- $('playDesc').textContent=text('Answer all the questions!','جاوب على جميع الأسئلة!');
- $('playerLabel').textContent=text('Your name','اسمك');
- $('playerName').placeholder=text('Enter your name','اكتب اسمك');
- $('submitBtn').textContent=text('Submit my answers','أرسل الإجابات');
- $('ownBtn').textContent=text('Create your own challenge ✨','أنشئ تحديك الخاص ✨');
- $('backBtn').textContent=text('Back to home','العودة للرئيسية');
- $('footer').textContent=text('Made for friends everywhere 💜','صنع للأصدقاء في كل مكان 💜');
- if(!$('creator').classList.contains('hidden'))renderQuestions();
- if(!$('playing').classList.contains('hidden')&&currentQuiz)renderPlay();
-}
-function showCreator(){
- questions=[];
- $('creatorName').value='';
- addQuestion();
- addQuestion();
- addQuestion();
- renderQuestions();
- show('creator');
-}
-function addQuestion(){
- if(questions.length>=10){alert(text('Maximum 10 questions.','الحد الأقصى 10 أسئلة.'));return}
- questions.push({q:'',options:['','','',''],correct:0});
- renderQuestions();
-}
-function removeQuestion(i){
- if(questions.length<=1){alert(text('Keep at least one question.','يجب إبقاء سؤال واحد على الأقل.'));return}
- questions.splice(i,1);renderQuestions();
-}
-function renderQuestions(){
- $('questions').innerHTML=questions.map((q,i)=>`
- <div class="question-card">
-  <div class="qhead">
-   <span class="qtitle">${text('QUESTION','السؤال')} ${i+1}</span>
-   <button class="remove" onclick="removeQuestion(${i})">${text('Remove','حذف')}</button>
-  </div>
-  <label>${text('Write your question','اكتب السؤال')}</label>
-  <input type="text" maxlength="140" placeholder="${text('Example: What is my favorite color?','مثلاً: شنو لوني المفضل؟')}" value="${escapeHTML(q.q)}" oninput="questions[${i}].q=this.value">
-  <label>${text('Options - select the correct answer','الإجابات - اختر الصحيحة')}</label>
-  <div class="options">
-   ${q.options.map((o,j)=>`
-    <div class="option-row">
-     <input type="radio" name="correct${i}" ${q.correct===j?'checked':''} onchange="questions[${i}].correct=${j}" aria-label="Correct answer">
-     <input type="text" maxlength="90" placeholder="${text('Answer','الإجابة')} ${j+1}" value="${escapeHTML(o)}" oninput="questions[${i}].options[${j}]=this.value">
-    </div>`).join('')}
-  </div>
- </div>`).join('');
-}
-function makeQuiz(){
- const name=$('creatorName').value.trim();
- if(!name){alert(text('Please enter your name.','اكتب اسمك أولاً.'));return}
- for(let i=0;i<questions.length;i++){
-  if(!questions[i].q.trim()||questions[i].options.some(x=>!x.trim())){
-   alert(text('Complete every question and its four answers.','أكمل كل سؤال وإجاباته الأربعة.'));return;
-  }
- }
- currentQuiz={name,questions:questions.map(q=>({...q,options:[...q.options]}))};
- const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(currentQuiz))));
- latestLink=location.href.split('#')[0]+'#play='+encoded;
- $('shareLink').textContent=latestLink;
- show('share');
-}
-function copyLink(){
- if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(latestLink).then(()=>alert(text('Link copied!','تم نسخ الرابط!'))).catch(()=>fallbackCopy());
- }else fallbackCopy();
-}
-function fallbackCopy(){
- const t=document.createElement('textarea');t.value=latestLink;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();
- alert(text('Link copied!','تم نسخ الرابط!'));
-}
-function shareWhatsApp(){
- const msg=text('Try my FRIENDLY quiz! ','جرب اختباري على FRIENDLY! ')+latestLink;
- location.href='https://wa.me/?text='+encodeURIComponent(msg);
-}
-function openQuiz(){
- location.hash='play='+btoa(unescape(encodeURIComponent(JSON.stringify(currentQuiz))));
- loadQuiz();
-}
-function loadQuiz(){
- if(!location.hash.startsWith('#play='))return;
- try{
-  currentQuiz=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(6)))));
-  if(!currentQuiz.name||!Array.isArray(currentQuiz.questions)||!currentQuiz.questions.length)throw Error();
-  renderPlay();show('playing');
- }catch(e){alert(text('This quiz link is invalid.','رابط الاختبار غير صالح.'));backHome();}
-}
-function renderPlay(){
- $('playTitle').textContent=text(currentQuiz.name+"'s friendship quiz",'اختبار الصداقة الخاص بـ '+currentQuiz.name);
- $('playQuestions').innerHTML=currentQuiz.questions.map((q,i)=>`
-  <div class="question-play">
-   <strong>${i+1}. ${escapeHTML(q.q)}</strong>
-   ${q.options.map((o,j)=>`
-    <label class="answer-choice">
-     <input type="radio" name="answer${i}" value="${j}">
-     <span>${escapeHTML(o)}</span>
-    </label>`).join('')}
-  </div>`).join('');
-}
-function submitAnswers(){
- const player=$('playerName').value.trim();
- if(!player){alert(text('Enter your name first.','اكتب اسمك أولاً.'));return}
- let score=0;
- for(let i=0;i<currentQuiz.questions.length;i++){
-  const selected=document.querySelector('input[name="answer'+i+'"]:checked');
-  if(!selected){alert(text('Please answer every question.','جاوب على كل الأسئلة.'));return}
-  if(Number(selected.value)===Number(currentQuiz.questions[i].correct))score++;
- }
- const total=currentQuiz.questions.length;
- $('score').textContent=score+'/'+total;
- const percent=score/total;
- $('resultEmoji').textContent=percent===1?'🏆':percent>=.7?'🥳':percent>=.4?'🙂':'😅';
- $('resultTitle').textContent=text('Your result, '+player+'!','نتيجتك يا '+player+'!');
- $('resultMessage').textContent=percent===1?text('Amazing! You know them perfectly!','مذهل! تعرفه بشكل كامل!'):percent>=.7?text('Great job! You know them very well.','أحسنت! تعرفه بشكل جيد جداً.'):percent>=.4?text('Not bad! You still have things to learn.','مو بطال! بعد عندك أشياء تتعلمها.'):text('Looks like you need to know them better!','يبدو تحتاج تعرفه أكثر!');
- show('result');
-}
-function startOwn(){location.hash='';showCreator()}
-function backHome(){location.hash='';show('home')}
+const SUPABASE_URL='https://mgzdiumdqgcovxqgphjc.supabase.co';
+const SUPABASE_KEY='sb_publishable_418WvtpvVbWFvbORT3JVlQ_vVCm30Ik';
+let arabic=false,questions=[],currentQuiz=null,latestLink='',ownerQuizId='',ownerToken='';
+const $=id=>document.getElementById(id),tx=(en,ar)=>arabic?ar:en;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function show(id){['home','creator','share','playing','result','ownerResults'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+async function rpc(fn,args){const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY},body:JSON.stringify(args)});let data;try{data=await r.json()}catch(e){data=null}if(!r.ok)throw new Error(data?.message||data?.details||('Request failed: '+r.status));return data}
+function toggleLang(){arabic=!arabic;document.documentElement.lang=arabic?'ar':'en';document.documentElement.dir=arabic?'rtl':'ltr';$('langBtn').textContent=tx('العربية','English');$('tag').textContent=tx('✦ THE FRIENDSHIP CHALLENGE','✦ تحدي الصداقة');$('heading').innerHTML=arabic?'منو يعرفك <span class="gradient">أكثر؟</span>':'Who knows <span class="gradient">you best?</span>';$('intro').textContent=tx('Create your quiz. Share it. Challenge your friends!','أنشئ اختبارك وشاركه وتحدى أصدقاءك!');$('welcome').textContent=tx('Ready to find your real friends?','مستعد تعرف منو صديقك الحقيقي؟');$('homeDesc').textContent=tx('Create a personal quiz and see who knows you best.','أنشئ اختبارك الشخصي واكتشف منو يعرفك أكثر.');$('createBtn').textContent=tx('✨ Create my quiz','✨ أنشئ اختباري');$('freeNote').textContent=tx('Free to play · No account required','اللعب مجاني · لا يحتاج حساب');$('creatorTitle').textContent=tx('Create your quiz','أنشئ اختبارك');$('creatorDesc').textContent=tx('Add questions and choose the correct answers.','أضف الأسئلة وحدد الإجابات الصحيحة.');$('nameLabel').textContent=tx('Your name','اسمك');$('creatorName').placeholder=tx('Enter your name','اكتب اسمك');$('addBtn').textContent=tx('＋ Add a question','＋ أضف سؤالاً');$('publishBtn').textContent=tx('Create my quiz link 🚀','أنشئ رابط اختباري 🚀');$('privacyNote').textContent=tx("Don't include passwords or private information in your quiz.",'لا تضع كلمات مرور أو معلومات خاصة في الاختبار.');$('shareTitle').textContent=tx('Your quiz is ready!','اختبارك جاهز!');$('shareDesc').textContent=tx('Send this link to your friends.','أرسل هذا الرابط إلى أصدقائك.');$('copyBtn').textContent=tx('📋 Copy quiz link','📋 انسخ رابط الاختبار');$('whatsBtn').textContent=tx('Share on WhatsApp','شارك عبر واتساب');$('resultsBtn').textContent=tx('View my results','شاهد نتائجي');$('previewBtn').textContent=tx('Preview my quiz','عاين الاختبار');$('playDesc').textContent=tx('Answer all the questions!','جاوب على جميع الأسئلة!');$('playerLabel').textContent=tx('Your name','اسمك');$('playerName').placeholder=tx('Enter your name','اكتب اسمك');$('submitBtn').textContent=tx('Submit my answers','أرسل الإجابات');$('ownBtn').textContent=tx('Create your own challenge ✨','أنشئ تحديك الخاص ✨');$('backBtn').textContent=tx('Back to home','العودة للرئيسية');$('footer').textContent=tx('Made for friends everywhere 💜','صنع للأصدقاء في كل مكان 💜');if(!$('creator').classList.contains('hidden'))renderQuestions();if(!$('playing').classList.contains('hidden')&&currentQuiz)renderPlay()}
+function showCreator(){questions=[];$('creatorName').value='';addQuestion();addQuestion();addQuestion();show('creator')}
+function addQuestion(){if(questions.length>=10){alert(tx('Maximum 10 questions.','الحد الأقصى 10 أسئلة.'));return}questions.push({q:'',options:['','','',''],correct:0});renderQuestions()}
+function removeQuestion(i){if(questions.length<=1){alert(tx('Keep at least one question.','يجب إبقاء سؤال واحد على الأقل.'));return}questions.splice(i,1);renderQuestions()}
+function renderQuestions(){$('questions').innerHTML=questions.map((q,i)=>'<div class="question-card"><div class="qhead"><b>'+tx('QUESTION','السؤال')+' '+(i+1)+'</b><button class="remove" onclick="removeQuestion('+i+')">'+tx('Remove','حذف')+'</button></div><label>'+tx('Write your question','اكتب السؤال')+'</label><input type="text" maxlength="140" value="'+esc(q.q)+'" placeholder="'+tx('Example: What is my favorite color?','مثلاً: شنو لوني المفضل؟')+'" oninput="questions['+i+'].q=this.value"><label>'+tx('Options - select the correct answer','الإجابات - اختر الصحيحة')+'</label><div class="options">'+q.options.map((o,j)=>'<div class="option-row"><input type="radio" name="correct'+i+'" '+(q.correct===j?'checked':'')+' onchange="questions['+i+'].correct='+j+'"><input type="text" maxlength="90" value="'+esc(o)+'" placeholder="'+tx('Answer','الإجابة')+' '+(j+1)+'" oninput="questions['+i+'].options['+j+']=this.value"></div>').join('')+'</div></div>').join('')}
+async function makeQuiz(){const name=$('creatorName').value.trim();if(!name){alert(tx('Please enter your name.','اكتب اسمك أولاً.'));return}for(let i=0;i<questions.length;i++){if(!questions[i].q.trim()||questions[i].options.some(x=>!x.trim())){alert(tx('Complete every question and its four answers.','أكمل كل سؤال وإجاباته الأربعة.'));return}}$('publishBtn').disabled=true;try{const clean=questions.map(q=>({q:q.q.trim(),options:q.options.map(x=>x.trim())}));const answers=questions.map(q=>q.correct);const data=await rpc('create_friendly_quiz',{p_title:name,p_questions:clean,p_answers:answers});ownerQuizId=data.quiz_id;ownerToken=data.owner_token;localStorage.setItem('friendly_owner_'+ownerQuizId,ownerToken);latestLink=location.href.split('#')[0]+'#play='+ownerQuizId;$('shareLink').textContent=latestLink;show('share')}catch(e){alert(tx('Could not create quiz: ','تعذر إنشاء الاختبار: ')+e.message)}finally{$('publishBtn').disabled=false}}
+function copyLink(){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(latestLink).then(()=>alert(tx('Link copied!','تم نسخ الرابط!'))).catch(()=>fallbackCopy());else fallbackCopy()}
+function fallbackCopy(){const t=document.createElement('textarea');t.value=latestLink;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();alert(tx('Link copied!','تم نسخ الرابط!'))}
+function shareWhatsApp(){location.href='https://wa.me/?text='+encodeURIComponent(tx('Try my FRIENDLY quiz! ','جرب اختباري على FRIENDLY! ')+latestLink)}
+async function loadQuiz(){const id=location.hash.slice(6);if(!/^[0-9a-f-]{36}$/i.test(id))return;try{const data=await rpc('get_friendly_quiz',{p_id:id});if(!data||!data.questions)throw Error('Quiz not found');currentQuiz=data;currentQuiz.quiz_id=id;renderPlay();show('playing')}catch(e){alert(tx('This quiz link is invalid: ','رابط الاختبار غير صالح: ')+e.message);backHome()}}
+function renderPlay(){$('playTitle').textContent=tx(currentQuiz.title+"'s friendship quiz",'اختبار الصداقة الخاص بـ '+currentQuiz.title);$('playQuestions').innerHTML=currentQuiz.questions.map((q,i)=>'<div class="question-play"><strong>'+(i+1)+'. '+esc(q.q)+'</strong>'+q.options.map((o,j)=>'<label class="answer-choice"><input type="radio" name="answer'+i+'" value="'+j+'"><span>'+esc(o)+'</span></label>').join('')+'</div>').join('')}
+async function submitAnswers(){const player=$('playerName').value.trim();if(!player){alert(tx('Enter your name first.','اكتب اسمك أولاً.'));return}const answers=[];for(let i=0;i<currentQuiz.questions.length;i++){const s=document.querySelector('input[name="answer'+i+'"]:checked');if(!s){alert(tx('Please answer every question.','جاوب على كل الأسئلة.'));return}answers.push(Number(s.value))}$('submitBtn').disabled=true;try{const data=await rpc('play_friendly_quiz',{p_id:currentQuiz.quiz_id,p_player:player,p_answers:answers});const score=data.score,total=data.total,percent=score/total;$('score').textContent=score+'/'+total;$('resultEmoji').textContent=percent===1?'🏆':percent>=.7?'🥳':percent>=.4?'🙂':'😅';$('resultTitle').textContent=tx('Your result, '+player+'!','نتيجتك يا '+player+'!');$('resultMessage').textContent=percent===1?tx('Amazing! You know them perfectly!','مذهل! تعرفه بشكل كامل!'):percent>=.7?tx('Great job! You know them very well.','أحسنت! تعرفه بشكل جيد جداً.'):percent>=.4?tx('Not bad! You still have things to learn.','مو بطال! بعد عندك أشياء تتعلمها.'):tx('Looks like you need to know them better!','يبدو تحتاج تعرفه أكثر!');show('result')}catch(e){alert(tx('Could not submit answers: ','تعذر إرسال الإجابات: ')+e.message)}finally{$('submitBtn').disabled=false}}
+async function viewResults(){const token=localStorage.getItem('friendly_owner_'+ownerQuizId)||ownerToken;if(!ownerQuizId||!token){alert(tx('Open the owner link on the device where you created the quiz.','افتح رابط المالك من نفس الجهاز الذي أنشأت منه الاختبار.'));return}try{const rows=await rpc('get_friendly_results',{p_id:ownerQuizId,p_token:token});$('resultsList').innerHTML=rows.length?rows.map(r=>'<div class="question-card"><b>'+esc(r.player_name)+'</b><p class="muted">'+r.score+'/'+r.total_questions+' · '+new Date(r.created_at).toLocaleString()+'</p></div>').join(''):'<p class="muted">'+tx('No friends have played yet.','ماكو أحد لعب الاختبار لحد الآن.')+'</p>';show('ownerResults')}catch(e){alert(tx('Could not load results: ','تعذر تحميل النتائج: ')+e.message)}}
+function openQuiz(){if(ownerQuizId){location.hash='play='+ownerQuizId;loadQuiz()}}
+function startOwn(){location.hash='';showCreator()}function backHome(){location.hash='';show('home')}
 if(location.hash.startsWith('#play='))loadQuiz();
-</script>
-</body>
-</html>
+</script></body></html>
